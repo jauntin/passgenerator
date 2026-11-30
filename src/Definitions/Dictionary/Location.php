@@ -11,7 +11,7 @@ class Location extends Fluent
      * @param float $latitude Latitude, in degrees, of the location.
      * @param float $longitude Longitude, in degrees, of the location.
      */
-    public function __construct(float $latitude, float $longitude, float $altitude = null, string $relevantText = '')
+    public function __construct(float $latitude, float $longitude, ?float $altitude = null, string $relevantText = '')
     {
         $data = compact('latitude', 'longitude', 'altitude', 'relevantText');
         $attributes = collect($data)->filter()->toArray();

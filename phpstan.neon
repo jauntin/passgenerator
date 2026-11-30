@@ -9,3 +9,5 @@ parameters:
     checkMissingIterableValueType: false
     ignoreErrors:
         - '/localiz.* is unused*/'
+        # Safe 2.x docblocks predate PHP 8 OpenSSL objects. Signing works (tests/PassGeneratorTest.php). Drop on Safe 3.
+        - '#of function Safe\\openssl_pkcs7_sign expects .*, OpenSSL(Certificate|AsymmetricKey) given#'

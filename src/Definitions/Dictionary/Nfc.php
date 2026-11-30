@@ -21,7 +21,7 @@ class Nfc extends Fluent
      *                                    SubjectPublicKeyInfo structure containing a ECDH public key
      *                                    for group P256.
      */
-    public function __construct(string $message, string $encryptionPublicKey = null)
+    public function __construct(string $message, ?string $encryptionPublicKey = null)
     {
         $attributes = compact('message');
         if (!is_null($encryptionPublicKey)) {
