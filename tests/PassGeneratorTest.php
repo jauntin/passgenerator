@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use RuntimeException;
+use Spatie\Snapshots\MatchesSnapshots;
 use Thenextweb\Definitions\BoardingPass;
 use Thenextweb\Definitions\Coupon;
 use Thenextweb\Definitions\Dictionary\Barcode;
@@ -24,6 +25,8 @@ use ZipArchive;
 
 class PassGeneratorTest extends TestCase
 {
+    use MatchesSnapshots;
+
     private const FIXTURES = __DIR__ . '/fixtures';
 
     /** Same shape as basicare-plus ApplePassGenerator::getDefinition(). */
@@ -104,15 +107,16 @@ class PassGeneratorTest extends TestCase
     public static function definitionProvider(): array
     {
         return [
-            'generic member card' => ['memberCard', 'generic.pass.json'],
-            'boarding pass' => ['boardingPass', 'boarding.pass.json'],
+            'generic member card' => ['memberCard'],
+            'boarding pass' => ['boardingPass'],
         ];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('definitionProvider')]
-    public function test_definition_serialization_matches_golden(string $factory, string $golden): void
+    public function test_definition_serialization_matches_snapshot(string $factory): void
     {
-        $this->assertGolden($golden, json_encode($this->{$factory}()->toArray()));
+        // Text, not JSON snapshot: pass.json bytes feed manifest SHA-1, JSON snapshot ignore key order.
+        $this->assertMatchesTextSnapshot(json_encode($this->{$factory}()->toArray()));
     }
 
     public function test_other_styles_serialize_under_their_key(): void
@@ -137,7 +141,7 @@ class PassGeneratorTest extends TestCase
         new Field('k', 'v', ['textAlignment' => 'center']);
     }
 
-    public function test_create_builds_signed_pkpass_matching_golden(): void
+    public function test_create_builds_signed_pkpass_matching_snapshot(): void
     {
         $generator = new PassGenerator('member-card');
         $generator->setPassDefinition($this->memberCard());
@@ -157,8 +161,8 @@ class PassGeneratorTest extends TestCase
         }
         $this->assertSame(['manifest.json', 'signature', 'pass.json', 'icon.png', 'logo@2x.png'], $entries);
 
-        $this->assertGolden('generic.pass.json', $zip->getFromName('pass.json'));
-        $this->assertGolden('generic.manifest.json', $manifest = $zip->getFromName('manifest.json'));
+        $this->assertSame(json_encode($this->memberCard()->toArray()), $zip->getFromName('pass.json'));
+        $this->assertMatchesTextSnapshot($manifest = $zip->getFromName('manifest.json'));
         $this->assertSame(file_get_contents(self::FIXTURES . '/logo.png'), $zip->getFromName('logo@2x.png'));
 
         $this->assertSignatureValid($zip->getFromName('signature'), $manifest);

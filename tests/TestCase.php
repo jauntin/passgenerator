@@ -64,20 +64,4 @@ abstract class TestCase extends Orchestra
         $passCert = openssl_csr_sign($passCsr, $caCert, $caKey, 3650);
         openssl_pkcs12_export_to_file($passCert, $dir . '/pass.p12', $passKey, self::CERT_PASSWORD);
     }
-
-    /**
-     * Compare against tests/fixtures/golden/<name>. Run with UPDATE_GOLDEN=1 to rewrite.
-     */
-    protected function assertGolden(string $name, string $actual): void
-    {
-        $path = __DIR__ . '/fixtures/golden/' . $name;
-
-        if (getenv('UPDATE_GOLDEN')) {
-            @mkdir(dirname($path), 0755, true);
-            file_put_contents($path, $actual);
-        }
-
-        $this->assertFileExists($path, 'Golden file missing. Run with UPDATE_GOLDEN=1 to create it.');
-        $this->assertSame(file_get_contents($path), $actual, "Output differs from golden $name");
-    }
 }

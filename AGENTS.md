@@ -23,7 +23,7 @@ Run inside app container at `/workspace/passgenerator`:
 
 ## Tests and CI
 
-Golden tests pin `pass.json`, manifest, and zip entry list against fixtures in `tests/fixtures`. Signature bytes change every run: tests check signature structure, not bytes. Test certificates are self-signed and generated for tests only. Real Apple certificates (`*.p12`, `*.pem` in workspace root) stay out of repo.
+Snapshot tests pin `pass.json` and manifest bytes to text snapshots in `tests/__snapshots__/` (`spatie/phpunit-snapshot-assertions`). Text snapshot keep exact bytes: `pass.json` bytes feed manifest SHA-1. Red after intended change: run `UPDATE_SNAPSHOTS=true composer test`, review snapshot diff in PR. CI set `CREATE_SNAPSHOTS=false`: missing snapshot fail, not pass. Signature bytes change every run: tests check signature structure, not bytes. Test certificates are self-signed and generated for tests only. Real Apple certificates (`*.p12`, `*.pem` in workspace root) stay out of repo.
 
 CI run PHPUnit on PHP 8.3 and 8.5 × Laravel 12 and 13 × `--prefer-lowest` and `--prefer-stable`. Code must work on lowest versions `composer.json` allow.
 

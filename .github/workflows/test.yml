@@ -34,4 +34,4 @@ jobs:
           run: |
             composer require "illuminate/support:${{ matrix.laravel }}" --no-interaction --no-update &&
             composer update --${{ matrix.stability }} --prefer-dist --no-interaction &&
-            vendor/bin/phpunit
+            CREATE_SNAPSHOTS=false vendor/bin/phpunit
