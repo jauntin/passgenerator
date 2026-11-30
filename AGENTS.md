@@ -6,7 +6,7 @@ GitHub issues disabled on this repo. Track work in `jauntin/basicare-plus` issue
 
 ## Pass flow
 
-`PassGenerator::create()`: definition → `pass.json` → `manifest.json` (SHA-1 per file) → PKCS#7 detached signature (`.p12` store + WWDR PEM) → strip S/MIME wrapper to DER `signature` → zip. Work dir and output live on `passgenerator` disk (`storage/app/passgenerator`). `config/pass-filesystem.php` clone default disk into it.
+`PassGenerator::create()`: definition → `pass.json` → `manifest.json` (SHA-1 per file) → PKCS#7 detached signature (`.p12` store + WWDR PEM) → strip S/MIME wrapper to DER `signature` → zip. Work dir and output live on `passgenerator` disk. Consumer must define that disk: `config/pass-filesystem.php` merge is shallow (`mergeConfigFrom`), app `disks` array replace it.
 
 Definitions (`src/Definitions/*`) extend `Fluent`. `getPassDefinition()` run Laravel `Validator` on `toArray()` output.
 
