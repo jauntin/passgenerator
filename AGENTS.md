@@ -14,19 +14,15 @@ Definitions (`src/Definitions/*`) extend `Fluent`. `getPassDefinition()` run Lar
 
 ## Commands
 
-Run inside app container at `/workspace/passgenerator`:
-
 - `composer test` (PHPUnit + Testbench)
 - `composer analyze` (PHPStan)
 
-`composer.lock` and `vendor/` gitignored. "Composer detected issues in your platform" error = `vendor/` built on different PHP. Run `composer update` in container.
-
 ## Tests and CI
 
-Snapshot tests pin `pass.json` and manifest bytes to text snapshots in `tests/__snapshots__/` (`spatie/phpunit-snapshot-assertions`). Text snapshot keep exact bytes: `pass.json` bytes feed manifest SHA-1. Red after intended change: run `UPDATE_SNAPSHOTS=true composer test`, review snapshot diff in PR. CI set `CREATE_SNAPSHOTS=false`: missing snapshot fail, not pass. Signature bytes change every run: tests check signature structure, not bytes. Test certificates are self-signed and generated for tests only. Real Apple certificates (`*.p12`, `*.pem` in workspace root) stay out of repo.
+Snapshot tests pin `pass.json` and manifest bytes to text snapshots in `tests/__snapshots__/` (`spatie/phpunit-snapshot-assertions`). Text snapshot keep exact bytes: `pass.json` bytes feed manifest SHA-1. Red after intended change: run `UPDATE_SNAPSHOTS=true composer test`, review snapshot diff in PR. CI set `CREATE_SNAPSHOTS=false`: missing snapshot fail, not pass. Signature bytes change every run: tests check signature structure, not bytes. Test certificates are self-signed and generated for tests only. Real Apple certificates (`*.p12`, `*.pem`) stay out of repo.
 
-CI run PHPUnit on PHP 8.3 and 8.5 × Laravel 12 and 13 × `--prefer-lowest` and `--prefer-stable`. Code must work on lowest versions `composer.json` allow.
+CI run PHPUnit on every PHP × Laravel pair with both `--prefer-lowest` and `--prefer-stable`. Code must work on lowest versions `composer.json` allow.
 
 ## Release
 
-Consumers pin git tag. Release = merge to `master`, then tag (`0.7.0` style, no `v` prefix).
+Consumers pin git tag. Release = merge to `master`, then tag (bare semver, no `v` prefix).
