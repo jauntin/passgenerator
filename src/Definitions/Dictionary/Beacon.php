@@ -6,7 +6,7 @@ use Illuminate\Support\Fluent;
 
 class Beacon extends Fluent
 {
-    public function __construct(string $proximityUUID, int $minor = null, int $major = null, string $relevantText = null)
+    public function __construct(string $proximityUUID, ?int $minor = null, ?int $major = null, ?string $relevantText = null)
     {
         $data = compact('proximityUUID', 'minor', 'major', 'relevantText');
         $attributes = collect($data)->filter()->toArray();

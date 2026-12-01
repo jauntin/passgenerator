@@ -4,3 +4,5 @@
 *.diff
 *kdev4
 composer.lock
+.phpunit.result.cache
+.phpunit.cache

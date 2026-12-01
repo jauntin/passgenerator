@@ -109,7 +109,7 @@ abstract class AbstractDefinition extends Fluent implements DefinitionInterface
      * @param array $associatedStoreIdentifier A list of iTunes Store item identifiers for the associated apps.
      * @return self
      */
-    public function setAppLaunchURL(string $appLaunchURL, array $associatedStoreIdentifier = null): self
+    public function setAppLaunchURL(string $appLaunchURL, ?array $associatedStoreIdentifier = null): self
     {
         $this->attributes['appLaunchURL'] = $appLaunchURL;
         if (is_array($associatedStoreIdentifier)) {
