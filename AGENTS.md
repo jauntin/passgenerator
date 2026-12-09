@@ -2,7 +2,7 @@
 
 Laravel package build signed Apple Wallet `.pkpass` files. Jauntin fork of unmaintained `thenextweb/passgenerator` (git remote `upstream`). Namespace `Thenextweb\` stay for consumer compatibility. Consumer: `basicare-plus/backend` (`app/Helpers/WalletPass/Apple/ApplePassGenerator.php`), install from GitHub VCS by git tag.
 
-GitHub issues disabled on this repo. Track work in `jauntin/basicare-plus` issues.
+Pass `--repo jauntin/passgenerator` to every `gh` command: fork clones can default to upstream, so a bare `gh pr create` opens against `thenextweb`.
 
 ## Pass flow
 

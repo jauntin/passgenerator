@@ -231,6 +231,7 @@ class PassGenerator
             $definition = $definition->getPassDefinition();
         }
 
+        // @phpstan-ignore function.alreadyNarrowedType (runtime guard: param has no native type)
         if (!is_array($definition)) {
             throw new InvalidArgumentException('An invalid Pass definition was provided.');
         }
@@ -243,7 +244,7 @@ class PassGenerator
      *
      * @param string $jsonDefinition
      *
-     * @throws \Safe\Exceptions\JsonException;
+     * @throws \Safe\Exceptions\JsonException
      *
      * @return void
      */
